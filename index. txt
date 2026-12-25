@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدوات محمد - النسخة المظبوطة</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#0f172a;margin:0;color:#fff}
+.header{background:linear-gradient(135deg,#2563eb,#7c3aed);padding:25px 15px;text-align:center;border-radius:0 0 25px 25px}
+.header h1{margin:0;font-size:28px}
+.container{padding:15px}
+.box{background:#fff;color:#111;padding:16px;border-radius:18px;margin-bottom:14px}
+.box h3{margin:0 0 5px;font-size:19px}
+input,select,button,textarea{width:100%;padding:13px;margin-top:8px;border-radius:12px;border:1px solid #ddd;font-size:16px}
+button{background:#2563eb;color:#fff;border:none;font-weight:bold}
+button:active{opacity:.8}
+.res{text-align:center;font-weight:bold;margin-top:10px;font-size:18px}
+small{color:#666;font-size:12px}
+.footer{text-align:center;color:#94a3b8;padding:10px;font-size:13px}
+.badge{background:#facc15;color:#111;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+#qrImg{width:200px;height:200px;margin:10px auto;display:none;border:2px solid #eee;border-radius:12px}
+.prayer{border-bottom:1px dashed #eee;padding:10px 0;display:flex;justify-content:space-between;font-weight:bold}
+.prayer span:last-child{color:#2563eb}
+#cvPreview{background:#fff;border:2px solid #2563eb;border-radius:12px;padding:20px;margin-top:10px;text-align:right;color:#111}
+#cvPreview h2{margin:0;color:#2563eb}
+@media print{ body{background:#fff} body *{visibility:hidden} #cvPrintArea, #cvPrintArea *{visibility:visible} #cvPrintArea{position:absolute;top:0;right:0;left:0;width:100%;padding:20px} .no-print{display:none!important} }
+</style>
+</head>
+<body>
+<div class="header no-print">
+<div class="badge">✦ النسخة المظبوطة V2</div>
+<h1>🛠️ أدوات محمد</h1>
+<p>كل أدواتك في مكان واحد - آمنة ودقيقة</p>
+</div>
+
+<div class="container">
+
+<div class="box no-print" style="border:2px solid #16a34a">
+<h3>🕌 مواقيت الصلاة</h3>
+<select id="city" onchange="getPrayer()"><option value="Cairo">القاهرة</option><option value="Giza">الجيزة</option><option value="Alexandria">الإسكندرية</option><option value="Mansoura">المنصورة</option><option value="Aswan">أسوان</option><option value="Luxor">الأقصر</option><option value="Port Said">بورسعيد</option><option value="Suez">السويس</option><option value="Tanta">طنطا</option><option value="Assiut">أسيوط</option></select>
+<button onclick="getPrayer()">عرض مواقيت النهاردة</button>
+<div id="prayerRes"></div>
+</div>
+
+<div class="box no-print" style="border:2px solid #2563eb">
+<h3>📱 مولد QR Code</h3>
+<textarea id="qrText" rows="2" placeholder="لينك، رقم واتساب، أو أي نص"></textarea>
+<select id="qrColor"><option value="000000">أسود</option><option value="2563eb">أزرق</option><option value="dc2626">أحمر</option><option value="16a34a">أخضر</option></select>
+<button onclick="makeQR()">اعمل الـ QR بتاعي</button>
+<img id="qrImg">
+<div id="qrRes" class="res"></div>
+<button id="qrDown" onclick="downloadQR()" style="display:none;background:#16a34a">تحميل صورة الـ QR - دوس مطول واحفظها لو مفتحتش</button>
+</div>
+
+<div class="box no-print" style="border:2px solid #f59e0b">
+<h3>🖼️ تحويل وضغط الصور</h3>
+<input type="file" id="imgInput" accept="image/*">
+<select id="imgFormat"><option value="image/jpeg">JPG - أصغر حجم</option><option value="image/png">PNG - جودة عالية</option><option value="image/webp">WEBP - للمواقع</option></select>
+<button onclick="convertImage()">حوّل وحمّل الصورة</button>
+<div id="imgRes" class="res"></div>
+<img id="imgPreview" style="width:100%;border-radius:12px;margin-top:10px;display:none">
+</div>
+
+<div class="box no-print" style="border:2px solid #7c3aed">
+<h3>📄 مولد سيرة ذاتية CV</h3>
+<input id="cvName" placeholder="اسمك بالكامل">
+<input id="cvJob" placeholder="وظيفتك">
+<input id="cvPhone" placeholder="رقم موبايلك">
+<input id="cvEmail" placeholder="ايميلك">
+<textarea id="cvSkills" rows="2" placeholder="مهاراتك"></textarea>
+<textarea id="cvExp" rows="2" placeholder="خبراتك"></textarea>
+<button onclick="makeCV()">اعمل الـ CV بتاعي</button>
+<div id="cvPrintArea"><div id="cvPreview" style="display:none"></div></div>
+<button id="cvPrint" onclick="window.print()" style="display:none;background:#16a34a">اطبع / احفظ PDF - هيطبع الـ CV بس</button>
+</div>
+
+<div class="box no-print">
+<h3>🧮 آلة حاسبة - آمنة</h3>
+<input id="calcInput" placeholder="مثلا 50+20*2">
+<button onclick="calc()">احسب</button>
+<div id="calcResult" class="res"></div>
+<small>بتحسب + - * / والأقواس بس، من غير أي كود خطر</small>
+</div>
+
+<div class="box no-print">
+<h3>💱 محول عملات - سعر حقيقي</h3>
+<input id="money" type="number" value="100">
+<select id="fromCur"><option value="EGP">جنيه مصري EGP</option><option value="USD">دولار USD</option><option value="SAR">ريال سعودي SAR</option><option value="EUR">يورو EUR</option></select>
+<select id="toCur"><option value="USD">دولار USD</option><option value="EGP">جنيه مصري EGP</option><option value="SAR">ريال سعودي SAR</option><option value="EUR">يورو EUR</option></select>
+<button onclick="convertMoney()">حوّل بسعر النهاردة</button>
+<div id="moneyRes" class="res"></div>
+<small id="moneyNote">جارى جلب أسعار النهاردة...</small>
+</div>
+
+<div class="box no-print">
+<h3>🎂 حاسبة العمر - دقيقة</h3>
+<input id="birth" type="date">
+<button onclick="calcAge()">احسب عمري</button>
+<div id="ageRes" class="res"></div>
+</div>
+
+<div class="box no-print">
+<h3>🔑 مولد كلمة سر</h3>
+<button onclick="genPass()">ولّد كلمة سر قوية</button>
+<div id="passResult" class="res" style="word-break:break-all"></div>
+</div>
+
+<div class="box no-print">
+<h3>⏱️ ستوب ووتش</h3>
+<div id="timer" style="text-align:center;font-size:30px;font-weight:bold">00:00</div>
+<button onclick="startTimer()">ابدأ</button>
+<button onclick="stopTimer()" style="background:#dc2626;margin-top:6px">وقف</button>
+</div>
+</div>
+
+<div class="footer no-print">أدوات محمد © 2026 - النسخة المظبوطة</div>
+
+<script>
+async function getPrayer(){
+let city=document.getElementById('city').value;
+document.getElementById('prayerRes').innerHTML='جارى التحميل...';
+try{
+let r=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+city+'&country=Egypt&method=5');
+let j=await r.json(); let t=j.data.timings;
+let names={'Fajr':'الفجر','Sunrise':'الشروق','Dhuhr':'الظهر','Asr':'العصر','Maghrib':'المغرب','Isha':'العشاء'};
+let html='<div style="margin-top:10px">';
+for(let k of ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha']){ html+='<div class="prayer"><span>'+names[k]+'</span><span>'+t[k]+'</span></div>'; }
+html+='</div><div class="res">'+j.data.date.hijri.day+' '+j.data.date.hijri.month.ar+' '+j.data.date.hijri.year+' هـ</div>';
+document.getElementById('prayerRes').innerHTML=html;
+}catch(e){document.getElementById('prayerRes').innerHTML='في مشكلة في النت، جرب تاني';}
+}
+getPrayer();
+
+function makeQR(){
+let t=document.getElementById('qrText').value.trim();
+if(!t){document.getElementById('qrRes').innerText='اكتب أي حاجة الأول';return;}
+let c=document.getElementById('qrColor').value;
+let url='https://api.qrserver.com/v1/create-qr-code/?size=300x300&color='+c+'&data='+encodeURIComponent(t);
+let img=document.getElementById('qrImg'); img.src=url; img.style.display='block';
+document.getElementById('qrRes').innerText='تم! دوس على الصورة مطول واحفظها، أو دوس تحميل';
+document.getElementById('qrDown').style.display='block';
+}
+async function downloadQR(){
+let url=document.getElementById('qrImg').src;
+try{ let r=await fetch(url); let b=await r.blob(); let u=URL.createObjectURL(b); let a=document.createElement('a'); a.href=u; a.download='qr-adwat-mohamed.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>window.open(u,'_blank'),500); }catch(e){ window.open(url,'_blank'); }
+}
+
+let selectedFile=null;
+document.getElementById('imgInput').addEventListener('change',e=>{ selectedFile=e.target.files[0]; if(selectedFile){ let r=new FileReader(); r.onload=ev=>{ let im=document.getElementById('imgPreview'); im.src=ev.target.result; im.style.display='block'; }; r.readAsDataURL(selectedFile);} });
+function convertImage(){
+if(!selectedFile){document.getElementById('imgRes').innerText='اختار صورة الأول';return;}
+let format=document.getElementById('imgFormat').value;
+let img=new Image(); img.onload=()=>{
+let c=document.createElement('canvas'); c.width=img.width; c.height=img.height; c.getContext('2d').drawImage(img,0,0);
+c.toBlob(b=>{
+let url=URL.createObjectURL(b);
+let a=document.createElement('a'); a.href=url; a.download='adwat-mohamed.'+(format.includes('jpeg')?'jpg':format.includes('png')?'png':'webp'); document.body.appendChild(a); a.click(); a.remove();
+document.getElementById('imgRes').innerHTML='تم التحويل! لو متحملتش لوحدها، <a href="'+url+'" target="_blank">دوس هنا واعمل حفظ للصورة</a>';
+},format,0.85);
+}; img.src=URL.createObjectURL(selectedFile);
+}
+
+function makeCV(){
+let n=document.getElementById('cvName').value||'اسمك';
+let j=document.getElementById('cvJob').value||'وظيفتك';
+let p=document.getElementById('cvPhone').value;
+let e=document.getElementById('cvEmail').value;
+let s=document.getElementById('cvSkills').value;
+let x=document.getElementById('cvExp').value;
+document.getElementById('cvPreview').style.display='block';
+document.getElementById('cvPreview').innerHTML='<h2>'+n+'</h2><p style="color:#666">'+j+'</p><hr><p>📞 '+p+' | ✉️ '+e+'</p><h3>المهارات</h3><p>'+s+'</p><h3>الخبرات</h3><p>'+x+'</p><p style="font-size:11px;color:#999">تم إنشاؤها من أدوات محمد</p>';
+document.getElementById('cvPrint').style.display='block';
+}
+
+function safeCalc(expr){
+if(!/^[0-9+\-*/().\s]+$/.test(expr)) throw new Error('bad');
+let tokens=expr.match(/(\d+\.?\d*|\+|\-|\*|\/|\(|\))/g);
+if(!tokens) throw new Error('bad');
+let i=0;
+function parseExpr(){ let v=parseTerm(); while(i<tokens.length && (tokens[i]==='+'||tokens[i]==='-')){ let op=tokens[i++]; let r=parseTerm(); v=op==='+'?v+r:v-r; } return v; }
+function parseTerm(){ let v=parseFactor(); while(i<tokens.length && (tokens[i]==='*'||tokens[i]==='/')){ let op=tokens[i++]; let r=parseFactor(); v=op==='*'?v*r:v/r; } return v; }
+function parseFactor(){ if(tokens[i]==='('){ i++; let v=parseExpr(); i++; return v; } if(tokens[i]==='-'){ i++; return -parseFactor(); } return parseFloat(tokens[i++]); }
+let res=parseExpr(); if(i!==tokens.length) throw new Error('bad'); return res;
+}
+function calc(){ try{ let v=document.getElementById('calcInput').value; document.getElementById('calcResult').innerText='= '+safeCalc(v); }catch(e){ document.getElementById('calcResult').innerText='اكتب عملية صحيحة مثلا 50+20'; } }
+
+let liveRates={EGP:1, USD:48, SAR:12.8, EUR:52};
+async function loadRates(){ try{ let r=await fetch('https://open.er-api.com/v6/latest/EGP'); let j=await r.json(); if(j.rates){ liveRates={EGP:1, USD:1/j.rates.USD, SAR:1/j.rates.SAR, EUR:1/j.rates.EUR}; document.getElementById('moneyNote').innerText='الأسعار بتتحدث من النت - أسعار تقريبية، آخر تحديث: '+j.time_last_update_utc; } }catch(e){ document.getElementById('moneyNote').innerText='النت ضعيف، بنستخدم أسعار تقريبية'; } }
+loadRates();
+function convertMoney(){ let v=parseFloat(document.getElementById('money').value); let f=document.getElementById('fromCur').value; let t=document.getElementById('toCur').value; let egp=v*liveRates[f]; let r=egp/liveRates[t]; document.getElementById('moneyRes').innerText=v+' '+f+' = '+r.toFixed(2)+' '+t; }
+
+function calcAge(){
+let b=new Date(document.getElementById('birth').value); if(!b.getTime()){document.getElementById('ageRes').innerText='اختار تاريخ ميلادك';return;}
+let now=new Date(); let y=now.getFullYear()-b.getFullYear(); let m=now.getMonth()-b.getMonth(); let d=now.getDate()-b.getDate();
+if(d<0){ m--; let prevMonth=new Date(now.getFullYear(), now.getMonth(), 0); d+=prevMonth.getDate(); }
+if(m<0){ y--; m+=12; }
+let totalDays=Math.floor((now-b)/(1000*60*60*24));
+document.getElementById('ageRes').innerHTML='عمرك: '+y+' سنة و '+m+' شهر و '+d+' يوم<br>يعني '+totalDays+' يوم بالظبط - حساب دقيق مش تقريبي';
+}
+function genPass(){ let c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$'; let p=''; for(let i=0;i<12;i++) p+=c[Math.floor(Math.random()*c.length)]; document.getElementById('passResult').innerText=p; }
+let sec=0, interval=null;
+function startTimer(){ if(interval) return; interval=setInterval(()=>{sec++; let m=Math.floor(sec/60); let s=sec%60; document.getElementById('timer').innerText=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')},1000) }
+function stopTimer(){ clearInterval(interval); interval=null; }
+</script>
+</body>
+</html>
